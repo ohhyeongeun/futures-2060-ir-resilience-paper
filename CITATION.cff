@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this working paper or scenario-analysis codebase, please cite it as below."
+type: software
+title: "Strategic Futures of the 2060s: Fiscal Sustainability, Neurotechnology Factionalism, Nuclear-Shock Scenarios, National Self-Sufficiency, and Southern-Hemisphere Resilience"
+version: "0.1.0"
+date-released: "2026-12-19"
+license: "CC-BY-4.0"
+authors:
+  - family-names: "Oh"
+    given-names: "Hyeon-Geun"
+    name-particle: ""
+    affiliation: "Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea"
+    orcid: "https://orcid.org/0009-0007-6327-2520"
+repository-code: "https://github.com/ohhyeongeun/futures-2060-ir-resilience-paper"
+url: "https://github.com/ohhyeongeun/futures-2060-ir-resilience-paper"
+keywords:
+  - international relations
+  - futures studies
+  - fiscal sustainability
+  - South Korea
+  - neurotechnology governance
+  - deterrence theory
+  - nuclear winter
+  - national self-sufficiency
+  - Australia
+  - Pacific Islands
+abstract: "An interdisciplinary working paper and reproducible Python scenario-analysis repository examining the 2060s strategic horizon across six integrated pillars: South Korean fiscal sustainability and pension reform, neurotechnology factionalism and deterrence stability, Middle East-China energy chokepoints and hypothetical nuclear-shock agricultural impacts, Southern-Hemisphere resilience in Australia and Polynesian nations, a comparative National Self-Sufficiency Index across six regions, and a four-scenario integrated futures matrix."
