@@ -1,0 +1,31 @@
+scenario_id,scenario,crop_loss_fraction,energy_shock_fraction,code,resilience_score
+managed_multipolar,Managed Multipolar Resilience,0.0,0.0,AUS,90.6
+managed_multipolar,Managed Multipolar Resilience,0.0,0.0,USA,82.9
+managed_multipolar,Managed Multipolar Resilience,0.0,0.0,CHN,54.2
+managed_multipolar,Managed Multipolar Resilience,0.0,0.0,KOR,34.9
+managed_multipolar,Managed Multipolar Resilience,0.0,0.0,GCC,34.9
+managed_multipolar,Managed Multipolar Resilience,0.0,0.0,POL,38.2
+factional_escalation,Factional Fragmentation & Escalation,0.12,0.25,AUS,89.0
+factional_escalation,Factional Fragmentation & Escalation,0.12,0.25,USA,77.8
+factional_escalation,Factional Fragmentation & Escalation,0.12,0.25,CHN,50.7
+factional_escalation,Factional Fragmentation & Escalation,0.12,0.25,KOR,32.8
+factional_escalation,Factional Fragmentation & Escalation,0.12,0.25,GCC,30.3
+factional_escalation,Factional Fragmentation & Escalation,0.12,0.25,POL,38.5
+regional_5tg_shock,Regional Nuclear Shock (5 Tg Soot),0.07,0.45,AUS,90.2
+regional_5tg_shock,Regional Nuclear Shock (5 Tg Soot),0.07,0.45,USA,79.1
+regional_5tg_shock,Regional Nuclear Shock (5 Tg Soot),0.07,0.45,CHN,50.3
+regional_5tg_shock,Regional Nuclear Shock (5 Tg Soot),0.07,0.45,KOR,32.8
+regional_5tg_shock,Regional Nuclear Shock (5 Tg Soot),0.07,0.45,GCC,27.3
+regional_5tg_shock,Regional Nuclear Shock (5 Tg Soot),0.07,0.45,POL,38.9
+severe_47tg_shock,Severe Nuclear-Climate Shock (47 Tg Soot),0.5,0.7,AUS,72.8
+severe_47tg_shock,Severe Nuclear-Climate Shock (47 Tg Soot),0.5,0.7,USA,62.2
+severe_47tg_shock,Severe Nuclear-Climate Shock (47 Tg Soot),0.5,0.7,CHN,41.4
+severe_47tg_shock,Severe Nuclear-Climate Shock (47 Tg Soot),0.5,0.7,KOR,26.9
+severe_47tg_shock,Severe Nuclear-Climate Shock (47 Tg Soot),0.5,0.7,GCC,21.2
+severe_47tg_shock,Severe Nuclear-Climate Shock (47 Tg Soot),0.5,0.7,POL,33.6
+extreme_150tg_shock,Global Catastrophic Shock (150 Tg Soot),0.9,0.85,AUS,56.9
+extreme_150tg_shock,Global Catastrophic Shock (150 Tg Soot),0.9,0.85,USA,46.6
+extreme_150tg_shock,Global Catastrophic Shock (150 Tg Soot),0.9,0.85,CHN,33.6
+extreme_150tg_shock,Global Catastrophic Shock (150 Tg Soot),0.9,0.85,KOR,21.6
+extreme_150tg_shock,Global Catastrophic Shock (150 Tg Soot),0.9,0.85,GCC,16.9
+extreme_150tg_shock,Global Catastrophic Shock (150 Tg Soot),0.9,0.85,POL,28.6

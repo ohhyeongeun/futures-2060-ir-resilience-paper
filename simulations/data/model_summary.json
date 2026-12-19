@@ -1,0 +1,123 @@
+{
+  "ssi_ranking": [
+    {
+      "code": "AUS",
+      "region": "Australia",
+      "food": 100.0,
+      "energy": 100.0,
+      "freshwater": 88.7,
+      "minerals": 78.0,
+      "compute": 34.0,
+      "composite_ssi": 80.1
+    },
+    {
+      "code": "USA",
+      "region": "United States",
+      "food": 100.0,
+      "energy": 68.2,
+      "freshwater": 78.6,
+      "minerals": 62.0,
+      "compute": 88.0,
+      "composite_ssi": 79.4
+    },
+    {
+      "code": "CHN",
+      "region": "China",
+      "food": 44.0,
+      "energy": 53.1,
+      "freshwater": 51.3,
+      "minerals": 94.0,
+      "compute": 76.0,
+      "composite_ssi": 63.7
+    },
+    {
+      "code": "KOR",
+      "region": "South Korea",
+      "food": 30.0,
+      "energy": 14.2,
+      "freshwater": 46.8,
+      "minerals": 48.0,
+      "compute": 74.0,
+      "composite_ssi": 42.6
+    },
+    {
+      "code": "GCC",
+      "region": "Middle East (GCC/Saudi Proxy)",
+      "food": 13.3,
+      "energy": 100.0,
+      "freshwater": 0.0,
+      "minerals": 32.0,
+      "compute": 38.0,
+      "composite_ssi": 36.7
+    },
+    {
+      "code": "POL",
+      "region": "Polynesia/Pacific (Fiji/Samoa Proxy)",
+      "food": 25.3,
+      "energy": 24.2,
+      "freshwater": 83.5,
+      "minerals": 14.0,
+      "compute": 18.0,
+      "composite_ssi": 33.0
+    }
+  ],
+  "sensitivity_ranges": {
+    "equal": {
+      "AUS": 80.1,
+      "USA": 79.4,
+      "CHN": 63.7,
+      "KOR": 42.6,
+      "GCC": 36.7,
+      "POL": 33.0
+    },
+    "survival": {
+      "AUS": 90.6,
+      "USA": 82.9,
+      "CHN": 54.3,
+      "POL": 38.2,
+      "KOR": 34.9,
+      "GCC": 34.9
+    },
+    "tech_industrial": {
+      "USA": 77.5,
+      "CHN": 72.3,
+      "AUS": 69.2,
+      "KOR": 50.1,
+      "GCC": 39.2,
+      "POL": 25.0
+    }
+  },
+  "korea_debt_2065": {
+    "year": 2065,
+    "baseline_moef_anchored": 167.0,
+    "pension_reform_fiscal_rule": 123.3,
+    "energy_chokepoint_stress": 211.1,
+    "acute_shock_stress": 248.8
+  },
+  "extreme_shock_resilience": [
+    {
+      "code": "AUS",
+      "resilience_score": 56.9
+    },
+    {
+      "code": "USA",
+      "resilience_score": 46.6
+    },
+    {
+      "code": "CHN",
+      "resilience_score": 33.6
+    },
+    {
+      "code": "KOR",
+      "resilience_score": 21.6
+    },
+    {
+      "code": "GCC",
+      "resilience_score": 16.9
+    },
+    {
+      "code": "POL",
+      "resilience_score": 28.6
+    }
+  ]
+}
