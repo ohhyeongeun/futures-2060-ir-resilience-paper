@@ -43,9 +43,9 @@ Long-horizon strategic planning toward the 2060s confronts compounding risks cro
 | China (`CHN`) | 44.0 | 53.1 | 51.3 | 94.0 | 76.0 | **63.7** | 54.3 | 72.3 |
 | South Korea (`KOR`) | 30.0 | 14.2 | 46.8 | 48.0 | 74.0 | **42.6** | 34.9 | 50.1 |
 | Middle East / GCC (`GCC`) | 13.3 | 100.0 | 0.0 | 32.0 | 38.0 | **36.7** | 34.9 | 39.2 |
-| Polynesia / Pacific (`POL`) | 25.3 | 24.2 | 83.5 | 14.0 | 18.0 | **33.0** | 38.2 | 25.0 |
+| High-Island Proxy (`POL`, Fiji/Samoa) | 25.3 | 24.2 | 83.5* | 14.0 | 18.0 | **33.0** | 38.2 | 25.0 |
 
-*Note: Where unified single-series statistics are unavailable across all six regions (notably semiconductor materials, compute capacity, and Pacific Island aggregate fuel/food balances), explicit documented proxies are stored in `simulations/verify_model.py`.*
+*Note: `*` `POL` uses high-island data (Fiji/Samoa) for renewable freshwater; low-lying atoll states (e.g., Tuvalu, Kiribati, Marshall Islands) would score dramatically lower. Where unified single-series statistics are unavailable across all six regions, explicit documented proxies are stored in `simulations/verify_model.py`. In the nuclear-shock stress test, `chokepoint_factor` and `hemisphere_adj` are illustrative stress-test multipliers, not empirically fitted elasticities. Any companion Lean 4 formalization certifies **internal logical invariants** only, not external empirical validity.*
 
 ### 3. Nuclear-Climate Crop Shock & Extreme-Shock Resilience (150 Tg Soot)
 

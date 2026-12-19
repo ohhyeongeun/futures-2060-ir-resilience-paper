@@ -106,7 +106,7 @@ Low-bandwidth, non-invasive EEG and assistive BCI technologies represent a pragm
 
 \section{Pillar 5: Comparative National Self-Sufficiency Index}
 
-To evaluate structural buffers systematically, we construct a deterministic, reproducible \textit{National Self-Sufficiency Index} (SSI, 0--100) across six benchmark regions: \textbf{South Korea (KOR)}, \textbf{China (CHN)}, \textbf{United States (USA)}, \textbf{Australia (AUS)}, \textbf{Middle East (GCC/Saudi proxy)}, and \textbf{Polynesia/Pacific Islands (POL, Fiji/Samoa proxy)}. Five dimensions are normalized onto $[0,100]$:
+To evaluate structural buffers systematically, we construct a deterministic, reproducible \textit{National Self-Sufficiency Index} (SSI, 0--100) across six benchmark regions: \textbf{South Korea (KOR)}, \textbf{China (CHN)}, \textbf{United States (USA)}, \textbf{Australia (AUS)}, \textbf{Middle East (GCC/Saudi proxy)}, and \textbf{High-Island Proxy (POL: Fiji/Samoa)}. Note that using high-island renewable freshwater data for \texttt{POL} does not generalize to low-lying atoll states (e.g., Tuvalu, Kiribati, Marshall Islands), which would score dramatically lower on freshwater availability. Five dimensions are normalized onto $[0,100]$:
 \begin{itemize}
     \item \textbf{Food}: Calorie/grain self-sufficiency ratio proxy, saturated at 150\% surplus \citep{abares2020food,csis2025chinafood}.
     \item \textbf{Energy}: World Bank / IEA / EIA / DCCEEW net energy imports (\% of energy use), piecewise-linear mapped so net exporters $\le -100\%$ score 100, balanced systems score 65, and full importers score 5 \citep{dcceew2025australia,eia2025china}.
@@ -119,7 +119,7 @@ To evaluate structural buffers systematically, we construct a deterministic, rep
 
 \begin{table}[htbp]
     \centering
-    \caption{Normalized National Self-Sufficiency Index (0--100, Equal 20\% Baseline Weights) and Sensitivity Regimes.}
+    \caption{Normalized National Self-Sufficiency Index (0--100, Equal 20\% Baseline Weights) and Sensitivity Regimes. $^{\dagger}$High-island proxy (Fiji/Samoa); low-lying atoll states would score dramatically lower on freshwater.}
     \label{tab:ssi}
     \begin{tabular}{lrrrrrrrr}
         \toprule
@@ -130,7 +130,7 @@ To evaluate structural buffers systematically, we construct a deterministic, rep
         China (CHN)           &  44.0 &  53.1 & 51.3 & 94.0 & 76.0 & \textbf{63.7} & 54.3 & 72.3 \\
         South Korea (KOR)     &  30.0 &  14.2 & 46.8 & 48.0 & 74.0 & \textbf{42.6} & 34.9 & 50.1 \\
         GCC / Saudi (GCC)     &  13.3 & 100.0 &  0.0 & 32.0 & 38.0 & \textbf{36.7} & 34.9 & 39.2 \\
-        Polynesia / Pac (POL) &  25.3 &  24.2 & 83.5 & 14.0 & 18.0 & \textbf{33.0} & 38.2 & 25.0 \\
+        High-Island Proxy (POL) &  25.3 &  24.2 & 83.5$^{\dagger}$ & 14.0 & 18.0 & \textbf{33.0} & 38.2 & 25.0 \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -144,7 +144,7 @@ Table~\ref{tab:ssi} and Figure~\ref{fig:ssi} reveal stark structural asymmetries
     \label{fig:ssi}
 \end{figure}
 
-Figure~\ref{fig:shock} couples the Xia et al.\ \citep{xia2022global} stratospheric soot crop-loss anchors with regional energy-chokepoint exposure. In the extreme 150~Tg global shock stress test, Australia retains the highest illustrative post-shock resilience score (56.9), followed by the United States (46.6), China (33.6), Polynesia/Pacific (28.6), South Korea (21.6), and GCC (16.9).
+Figure~\ref{fig:shock} couples the Xia et al.\ \citep{xia2022global} stratospheric soot crop-loss anchors with illustrative, non-fitted stress-test multipliers (\texttt{chokepoint\_factor} and \texttt{hemisphere\_adj} in \texttt{simulations/verify\_model.py}; these are scenario parameters rather than empirically fitted elasticities). In the extreme 150~Tg global shock stress test, Australia retains the highest illustrative post-shock resilience score (56.9), followed by the United States (46.6), China (33.6), Polynesia/Pacific (28.6), South Korea (21.6), and GCC (16.9).
 
 \begin{figure}[htbp]
     \centering
@@ -173,6 +173,9 @@ Synthesizing the fiscal, technological, chokepoint, and self-sufficiency analyse
 
 \subsection{Actionable Policy Signposts and Governance Priorities}
 For \textbf{South Korea}, key priorities include pairing the 2025 pension reform with automatic demographic stabilizers, expanding strategic grain/LNG storage and allied food corridors, and accelerating domestic renewable baseload to reduce the 84.6\%+ energy import ratio. For \textbf{global governance}, leading early-warning signposts include (a) breakdown or expansion of Hormuz bypass pipelines, (b) unilateral export bans on cereals or critical refining intermediates, (c) military deployment of closed-loop neuro-interfacing systems outside UNESCO ethical guardrails, and (d) divergence between sovereign long-term bond yields and potential real GDP growth.
+
+\section*{Methodological Note on Formal Verification}
+Any companion Lean~4 formalization in this repository certifies only \emph{internal logical invariants} on discrete model structures (bounds, monotonicity, and parameter ordering) and does not provide evidence of external empirical validity or predictive accuracy.
 
 \section*{AI-Assistance Disclosure}
 AI assistance (Gemini, Google) was utilized during the preparation of this working paper for literature discovery, LaTeX and Markdown typesetting, Python simulation structuring, and bilingual editing. Every bibliographic citation, DOI/ISBN/URL, empirical statistic, model parameter, and policy interpretation was verified against primary or authoritative public sources and remains the sole scholarly responsibility of the author (Hyeon-Geun Oh).
