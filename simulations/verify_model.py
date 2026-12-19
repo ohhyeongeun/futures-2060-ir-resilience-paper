@@ -125,14 +125,14 @@ REGIONS: List[RegionIndicators] = [
     ),
     RegionIndicators(
         code="POL",
-        name="Polynesia/Pacific (Fiji/Samoa Proxy)",
+        name="High-Island Proxy (Fiji/Samoa)",
         food_ssr_pct=38.0,
         food_note="Proxy: Samoa food ~25% of overall imports (FAO 2021); high cereal import dependence & cyclone/fishery exposure (IPCC AR6).",
         energy_net_import_pct=68.0,
         energy_note="Proxy: high imported petroleum fuel share for transport/power offset by partial hydro/solar in Fiji/Samoa.",
         freshwater_m3_per_capita=31052.0,
         freshwater_stress_penalty=20.0,
-        freshwater_note="Fiji WDI 2022: 31,052 m^3/person/yr; -20 penalty for regional atoll salinization (0.40 m SLR, IPCC AR6).",
+        freshwater_note="High-island proxy only (Fiji WDI 2022: 31,052 m^3/person/yr; -20 penalty). Low-lying atoll states (e.g., Tuvalu, Kiribati, Marshall Islands) would score dramatically lower on renewable freshwater.",
         minerals_materials_score=14.0,
         minerals_note="Proxy: negligible onshore refining; deep-sea mineral stewardship remains contested.",
         compute_industrial_score=18.0,
@@ -263,6 +263,7 @@ def simulate_nuclear_shock_scenarios() -> pd.DataFrame:
         for code in ["AUS", "USA", "CHN", "KOR", "GCC", "POL"]:
             row = base_df.loc[code]
             food_post = row["food"] * (1.0 - crop_loss)
+            # Illustrative stress-test multipliers (not empirically fitted elasticities)
             chokepoint_factor = 0.65 if code == "GCC" else (0.75 if code == "KOR" else (0.45 if code == "CHN" else 0.15))
             energy_post = row["energy"] * (1.0 - energy_shock * chokepoint_factor)
             water_post = row["freshwater"] * (1.0 - 0.15 * crop_loss)
@@ -308,8 +309,10 @@ def generate_figures(ssi_df: pd.DataFrame, debt_df: pd.DataFrame, shock_df: pd.D
     ax.axhline(100, color="#6B7280", lw=0.9, ls="--", alpha=0.6)
     ax.text(2025.5, 102.5, "100% of GDP reference", color="#4B5563", fontsize=8.5)
     ax.axvline(2065, color="#9CA3AF", lw=0.9, ls=":", alpha=0.7)
-    ax.annotate("NABO 2065\nNPF depletion\n(post-reform)", xy=(2065, 156.3), xytext=(2053, 185),
-                arrowprops=dict(arrowstyle="->", color="#4B5563", lw=0.9), fontsize=8.2, color="#374151")
+    baseline_2065 = float(debt_df.loc[debt_df["year"] == 2065, "baseline_moef_anchored"].iloc[0])
+    ax.scatter([2065], [156.3], color="#2B5B84", marker="D", s=42, zorder=5, label="MOEF 2025 Outlook (156.3%)")
+    ax.annotate(f"Baseline ramp\n({baseline_2065:.1f}%) & NABO\n2065 NPF depletion", xy=(2065, baseline_2065), xytext=(2049, 190),
+                arrowprops=dict(arrowstyle="->", color="#4B5563", lw=0.9), fontsize=8.0, color="#374151")
     ax.set_title("South Korea Sovereign Debt-to-GDP Stress Scenarios (2025–2065)")
     ax.set_xlabel("Year")
     ax.set_ylabel("General / National Debt (% of GDP)")
