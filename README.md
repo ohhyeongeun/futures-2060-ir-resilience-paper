@@ -1,5 +1,9 @@
 # Strategic Futures of the 2060s (`futures-2060-ir-resilience-paper`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25418511.svg)](https://doi.org/10.5281/zenodo.25418511)
+[![License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
+[![Paper: CC BY 4.0](https://img.shields.io/badge/Paper%20%26%20Figures-CC--BY--4.0-lightgrey.svg)](LICENSE)
+
 An original interdisciplinary academic working paper and reproducible Python scenario-analysis repository analyzing **fiscal sustainability, neurotechnology factionalism, deterrence stability, hypothetical nuclear-shock scenarios, national self-sufficiency, and Southern-Hemisphere resilience** through the 2060s.
 
 > **Scope & Safety Statement:** Strictly framed in **international relations, deterrence/peace studies, fiscal economics, and futures studies**. Contains zero actionable weapon/radiological instructions; all risk assessments are strictly analytical and macro-policy oriented.
@@ -45,7 +49,7 @@ futures-2060-ir-resilience-paper/
 │   ├── verify_model.py        # Deterministic SSI & 2060 stress-test model
 │   ├── test_model.py          # Pytest verification suite (7 unit tests)
 │   ├── data/                  # Generated CSV & JSON outputs
-│   └── figures/               # Committed vector fig1_korea_fiscal_2060.svg; PNG figures generated locally
+│   └── figures/               # Publication-style PNG figures (generated locally)
 ├── submission/
 │   └── PREPRINT_CHECKLIST.md  # arXiv / SocArXiv / SSRN checklist
 ├── PAPER.md                   # Markdown edition + Korean executive summary
@@ -66,8 +70,6 @@ pytest -v test_model.py
 
 Requires Python 3.10+ with `numpy`, `pandas`, `matplotlib`, and `pytest`.
 
-Committed preview figure (generated from updated `verify_model.py` with the `167.0%` baseline endpoint arrow and separate `MOEF 2025 Outlook (156.3%)` diamond marker): [`simulations/figures/fig1_korea_fiscal_2060.svg`](simulations/figures/fig1_korea_fiscal_2060.svg).
-
 ---
 
 ## Build LaTeX Working Paper (arXiv / PDF)
@@ -81,6 +83,24 @@ pdflatex paper.tex
 ```
 
 For arXiv submission, upload `paper/paper.tex`, `paper/references.bib` (or the compiled `paper.bbl`), and `simulations/figures/*.png` (updating image paths if flattened).
+
+---
+
+## How to Cite
+
+> Oh, H.-G. (2026). *Strategic Futures of the 2060s: Fiscal Sustainability, Neurotechnology Factionalism, Nuclear-Shock Scenarios, National Self-Sufficiency, and Southern-Hemisphere Resilience* (Version v0.1.0). Zenodo. https://doi.org/10.5281/zenodo.25418511
+
+```bibtex
+@software{oh2026futures2060resilience,
+  author       = {Oh, Hyeon-Geun},
+  title        = {Strategic Futures of the 2060s: Fiscal Sustainability, Neurotechnology Factionalism, Nuclear-Shock Scenarios, National Self-Sufficiency, and Southern-Hemisphere Resilience},
+  year         = {2026},
+  version      = {v0.1.0},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25418511},
+  url          = {https://doi.org/10.5281/zenodo.25418511}
+}
+```
 
 ---
 
