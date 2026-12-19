@@ -85,3 +85,11 @@ For arXiv submission, upload `paper/paper.tex`, `paper/references.bib` (or the c
 ## AI-Assistance Disclosure
 
 AI assistance (Gemini, Google) was used during drafting to accelerate literature discovery, LaTeX/Markdown formatting, Python verification script structuring, and bilingual editing. All empirical references, DOIs/ISBNs/URLs, quantitative assumptions, model outputs, and policy interpretations were verified against primary or authoritative public sources and remain the sole responsibility of the author (`Hyeon-Geun Oh`).
+
+## Formal Verification (Lean 4)
+
+Core National Self-Sufficiency Index (SSI) normalization, composite weighting, and fiscal debt-trajectory shock-order invariants of `simulations/verify_model.py` are formally verified in pure Lean 4 core (`leanprover/lean4:v4.37.1`, zero Mathlib dependency, zero `sorry`, zero custom `axiom`):
+
+- File: [`Formalization/Resilience2060Invariants.lean`](Formalization/Resilience2060Invariants.lean)
+- Key theorems: food/energy normalization bounds and monotonicity (`normalizeFood_bounds`, `normalizeFood_mono`, `normalizeEnergy_bounds`, `normalizeEnergy_antitone`), normalization of all three sensitivity weight regimes (`sensitivity_weight_regimes_normalized`), composite SSI bounds and component monotonicity (`compositeSSI_le_bound`, `compositeSSI_mono`), and multi-year fiscal debt shock-order induction (`debtStep_mono`, `debtPath_shock_order`).
+- Verify locally: `lean Formalization/Resilience2060Invariants.lean`
