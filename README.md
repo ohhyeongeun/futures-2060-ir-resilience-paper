@@ -45,7 +45,7 @@ futures-2060-ir-resilience-paper/
 │   ├── verify_model.py        # Deterministic SSI & 2060 stress-test model
 │   ├── test_model.py          # Pytest verification suite (7 unit tests)
 │   ├── data/                  # Generated CSV & JSON outputs
-│   └── figures/               # Publication-style PNG figures (generated locally)
+│   └── figures/               # Committed vector fig1_korea_fiscal_2060.svg; PNG figures generated locally
 ├── submission/
 │   └── PREPRINT_CHECKLIST.md  # arXiv / SocArXiv / SSRN checklist
 ├── PAPER.md                   # Markdown edition + Korean executive summary
@@ -65,6 +65,8 @@ pytest -v test_model.py
 ```
 
 Requires Python 3.10+ with `numpy`, `pandas`, `matplotlib`, and `pytest`.
+
+Committed preview figure (generated from updated `verify_model.py` with the `167.0%` baseline endpoint arrow and separate `MOEF 2025 Outlook (156.3%)` diamond marker): [`simulations/figures/fig1_korea_fiscal_2060.svg`](simulations/figures/fig1_korea_fiscal_2060.svg).
 
 ---
 
