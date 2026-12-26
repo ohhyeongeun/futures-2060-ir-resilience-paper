@@ -5,7 +5,7 @@ Paper:
   Strategic Futures of the 2060s: Fiscal Sustainability, Neurotechnology Factionalism,
   Nuclear-Shock Scenarios, National Self-Sufficiency, and Southern-Hemisphere Resilience
 
-Author: Hyeon-Geun Oh (오현근), Department of Cadastral Science, Cheongju University
+Author: Hyeon-Geun Oh (오현근), Department of Land Management, College of Humanities and Social Sciences, Cheongju University
 ORCID:  https://orcid.org/0009-0007-6327-2520
 License: MIT (code/scripts)
 """
