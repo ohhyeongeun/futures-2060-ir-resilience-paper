@@ -58,9 +58,22 @@ Illustrative post-shock resilience scores under `150 Tg` stress: `AUS` **56.9**,
 
 ---
 
+## Limitations
+
+- The self-sufficiency index combines measured series with composite proxies that the author built where no common series exists, notably for minerals, compute and the Pacific islands. The 0.7-point gap between Australia and the United States is smaller than this uncertainty can support, so their order should not be read as a finding.
+- The chokepoint and hemisphere multipliers in the shock test are illustrative and were not fitted to data.
+- The four futures are scenarios without probabilities, and the debt paths are stress tests and not forecasts.
+- The literature was selected narratively and not by a systematic search, so relevant studies may be missing.
+
+## Conclusion
+
+The six pillars point to one shared pattern: a country's exposure depends less on any single shock than on how far fiscal space, imports and domestic politics are stressed at the same time. In the index, South Korea scored 42.6 with equal weights and 34.9 when survival goods were weighted more heavily, with energy (14.2) and food (30.0) as its weakest dimensions. Under the extreme soot scenario its illustrative resilience score fell to 21.6, against 56.9 for Australia. These values rank assumptions and do not predict events. Replacing the proxies with common statistical series is the first step before the index can inform policy.
+
 ## AI-Assistance Disclosure
 
 AI assistance (Gemini, Google) was used during drafting to accelerate literature discovery, LaTeX/Markdown formatting, Python verification script structuring, and bilingual editing. All empirical references, DOIs/ISBNs/URLs, quantitative assumptions, model outputs, and policy interpretations were verified against primary or authoritative public sources and remain the sole responsibility of the author (`Hyeon-Geun Oh`).
+
+In the revision of 26 December 2026, Claude (Anthropic) was used to check the bibliographic records against Crossref, to compile the Lean file (Lean 4.37.1, exit code 0), and to draft the added source notes, limitations and conclusion.
 
 ---
 

@@ -29,6 +29,7 @@
 
 \date{Working Paper v0.1.0 --- December 19, 2026}
 
+\setlength{\emergencystretch}{3em}
 \begin{document}
 
 \maketitle
@@ -63,7 +64,7 @@ On March 20, 2025, the National Assembly enacted the first major National Pensio
 
 Despite this milestone, long-term sovereign debt remains highly sensitive to the interest-rate--growth differential ($r-g$) analyzed by \citet{blanchard2019public}. Under current-policy trajectories, the Ministry of Economy and Finance (MOEF) long-term outlook projects national debt-to-GDP rising from roughly 49.1\% in 2025 to 156.3\% by 2065 without structural fiscal restructuring \citep{moef2025outlook}.
 
-To ensure transparency and methodological continuity with the author's companion repositories---namely \texttt{ohhyeongeun/ecos-fiscal-research} (Bank of Korea ECOS $r-g$ dynamics, debt-stabilizing primary balance $pb^*$, and AR(1) sovereign debt fan charts) and \texttt{ohhyeongeun/korea-fiscal-model}---our reproducible simulation (\texttt{simulations/verify\_model.py}) evaluates the standard debt-accumulation identity:
+To ensure transparency and methodological continuity with the author's companion repositories---namely \texttt{ohhyeongeun/\allowbreak{}ecos-fiscal-research} (Bank of Korea ECOS $r-g$ dynamics, debt-stabilizing primary balance $pb^*$, and AR(1) sovereign debt fan charts) and \texttt{ohhyeongeun/\allowbreak{}korea-fiscal-model}---our reproducible simulation (\texttt{simulations/\allowbreak{}verify\_\allowbreak{}model.\allowbreak{}py}) evaluates the standard debt-accumulation identity:
 \begin{equation}
     d_t = (1 + r_t - g_t)\, d_{t-1} + pb_t,
 \end{equation}
@@ -72,7 +73,7 @@ where $d_t$ is the debt-to-GDP ratio and $pb_t$ is the primary deficit (\% of GD
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.92\textwidth]{../simulations/figures/fig1_korea_fiscal_2060.png}
-    \caption{South Korea sovereign debt-to-GDP stress scenarios (2025--2065), anchored to MOEF (2025) baseline outlook and NABO (2025) post-reform National Pension Fund depletion year.}
+    \caption{South Korea sovereign debt-to-GDP stress scenarios (2025--2065), anchored to MOEF (2025) baseline outlook and NABO (2025) post-reform National Pension Fund depletion year. Source: author's calculations.}
     \label{fig:korea_debt}
 \end{figure}
 
@@ -115,13 +116,14 @@ To evaluate structural buffers systematically, we construct a deterministic, rep
     \item \textbf{Compute \& Industrial Capacity}: Composite proxy reflecting chip design, EDA/IP, equipment, and wafer fabrication capacity.
 \end{itemize}
 
-\noindent\textit{Methodological Note on Proxies:} Where unified single-series statistics are absent across all six regions (notably semiconductor materials, compute capacity, and Pacific Island aggregate fuel/food balances), transparent composite proxies are explicitly documented in \texttt{simulations/verify\_model.py}.
+\noindent\textit{Methodological Note on Proxies:} Where unified single-series statistics are absent across all six regions (notably semiconductor materials, compute capacity, and Pacific Island aggregate fuel/food balances), transparent composite proxies are explicitly documented in \texttt{simulations/\allowbreak{}verify\_\allowbreak{}model.\allowbreak{}py}.
 
 \begin{table}[htbp]
     \centering
-    \caption{Normalized National Self-Sufficiency Index (0--100, Equal 20\% Baseline Weights) and Sensitivity Regimes. $^{\dagger}$High-island proxy (Fiji/Samoa); low-lying atoll states would score dramatically lower on freshwater.}
+    \caption{Normalized National Self-Sufficiency Index (0--100, Equal 20\% Baseline Weights) and Sensitivity Regimes. $^{\dagger}$High-island proxy (Fiji/Samoa); low-lying atoll states would score dramatically lower on freshwater. Source: author's calculations from the sources listed in the text.}
     \label{tab:ssi}
-    \begin{tabular}{lrrrrrrrr}
+    \resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
         \toprule
         Region & Food & Energy & Water & Minerals & Compute & Equal & Survival & Tech-Ind. \\
         \midrule
@@ -132,7 +134,7 @@ To evaluate structural buffers systematically, we construct a deterministic, rep
         GCC / Saudi (GCC)     &  13.3 & 100.0 &  0.0 & 32.0 & 38.0 & \textbf{36.7} & 34.9 & 39.2 \\
         High-Island Proxy (POL) &  25.3 &  24.2 & 83.5$^{\dagger}$ & 14.0 & 18.0 & \textbf{33.0} & 38.2 & 25.0 \\
         \bottomrule
-    \end{tabular}
+    \end{tabular}}
 \end{table}
 
 Table~\ref{tab:ssi} and Figure~\ref{fig:ssi} reveal stark structural asymmetries. Under equal weighting, Australia (80.1) and the United States (79.4) lead by wide margins. Shifting to a \textit{Survival-First} weighting (35\% food, 25\% energy, 25\% water) lifts Australia to 90.6 while depressing South Korea (34.9) and GCC (34.9). Under a \textit{Tech-Industrial} weighting (30\% minerals, 35\% compute), the United States (77.5) and China (72.3) overtake Australia (69.2), while South Korea rises to 50.1.
@@ -140,16 +142,16 @@ Table~\ref{tab:ssi} and Figure~\ref{fig:ssi} reveal stark structural asymmetries
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.98\textwidth]{../simulations/figures/fig2_self_sufficiency_matrix.png}
-    \caption{Comparative National Self-Sufficiency Index heatmap and composite ranking with sensitivity range bars across equal, survival-first, and tech-industrial weighting regimes.}
+    \caption{Comparative National Self-Sufficiency Index heatmap and composite ranking with sensitivity range bars across equal, survival-first, and tech-industrial weighting regimes. Source: author's calculations.}
     \label{fig:ssi}
 \end{figure}
 
-Figure~\ref{fig:shock} couples the Xia et al.\ \citep{xia2022global} stratospheric soot crop-loss anchors with illustrative, non-fitted stress-test multipliers (\texttt{chokepoint\_factor} and \texttt{hemisphere\_adj} in \texttt{simulations/verify\_model.py}; these are scenario parameters rather than empirically fitted elasticities). In the extreme 150~Tg global shock stress test, Australia retains the highest illustrative post-shock resilience score (56.9), followed by the United States (46.6), China (33.6), Polynesia/Pacific (28.6), South Korea (21.6), and GCC (16.9).
+Figure~\ref{fig:shock} couples the Xia et al.\ \citep{xia2022global} stratospheric soot crop-loss anchors with illustrative, non-fitted stress-test multipliers (\texttt{chokepoint\_\allowbreak{}factor} and \texttt{hemisphere\_\allowbreak{}adj} in \texttt{simulations/\allowbreak{}verify\_\allowbreak{}model.\allowbreak{}py}; these are scenario parameters rather than empirically fitted elasticities). In the extreme 150~Tg global shock stress test, Australia retains the highest illustrative post-shock resilience score (56.9), followed by the United States (46.6), China (33.6), Polynesia/Pacific (28.6), South Korea (21.6), and GCC (16.9).
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.98\textwidth]{../simulations/figures/fig3_nuclear_shock_yield_curve.png}
-    \caption{Stratospheric soot-induced crop calorie decline anchored to \citet{xia2022global} (left) and illustrative post-shock regional resilience trajectories across five stress scenarios (right).}
+    \caption{Stratospheric soot-induced crop calorie decline anchored to \citet{xia2022global} (left) and illustrative post-shock regional resilience trajectories across five stress scenarios (right). Source: author's calculations; crop-loss anchors from Xia et al.\ (2022).}
     \label{fig:shock}
 \end{figure}
 
@@ -167,12 +169,24 @@ Synthesizing the fiscal, technological, chokepoint, and self-sufficiency analyse
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.88\textwidth]{../simulations/figures/fig4_2060_scenarios_matrix.png}
-    \caption{2060s Integrated Futures Matrix spanning structural self-sufficiency versus pre-/post-crisis institutional order.}
+    \caption{2060s Integrated Futures Matrix spanning structural self-sufficiency versus pre-/post-crisis institutional order. Source: author's scenario matrix.}
     \label{fig:matrix}
 \end{figure}
 
 \subsection{Actionable Policy Signposts and Governance Priorities}
 For \textbf{South Korea}, key priorities include pairing the 2025 pension reform with automatic demographic stabilizers, expanding strategic grain/LNG storage and allied food corridors, and accelerating domestic renewable baseload to reduce the 84.6\%+ energy import ratio. For \textbf{global governance}, leading early-warning signposts include (a) breakdown or expansion of Hormuz bypass pipelines, (b) unilateral export bans on cereals or critical refining intermediates, (c) military deployment of closed-loop neuro-interfacing systems outside UNESCO ethical guardrails, and (d) divergence between sovereign long-term bond yields and potential real GDP growth.
+
+\section{Limitations}
+The self-sufficiency index combines measured series with composite proxies that the author built where no common series exists, notably for minerals, compute and the Pacific islands. The 0.7-point gap between Australia and the United States is smaller than this uncertainty can support, so their order should not be read as a finding.
+
+The chokepoint and hemisphere multipliers in the shock test are illustrative and were not fitted to data.
+
+The four futures are scenarios without probabilities, and the debt paths are stress tests and not forecasts.
+
+The literature was selected narratively and not by a systematic search, so relevant studies may be missing.
+
+\section{Conclusion}
+The six pillars point to one shared pattern: a country's exposure depends less on any single shock than on how far fiscal space, imports and domestic politics are stressed at the same time. In the index, South Korea scored 42.6 with equal weights and 34.9 when survival goods were weighted more heavily, with energy (14.2) and food (30.0) as its weakest dimensions. Under the extreme soot scenario its illustrative resilience score fell to 21.6, against 56.9 for Australia. These values rank assumptions and do not predict events. Replacing the proxies with common statistical series is the first step before the index can inform policy.
 
 \section*{Methodological Note on Formal Verification}
 Any companion Lean~4 formalization in this repository certifies only \emph{internal logical invariants} on discrete model structures (bounds, monotonicity, and parameter ordering) and does not provide evidence of external empirical validity or predictive accuracy.
@@ -182,6 +196,8 @@ AI assistance (Gemini, Google) was utilized during the preparation of this worki
 
 \section*{Code and Data Availability}
 All reproducible scripts, CSV datasets, summary JSON outputs, \texttt{pytest} verification suites, and figure-generation code are openly available at \url{https://github.com/ohhyeongeun/futures-2060-ir-resilience-paper}. Companion South Korean fiscal-modeling repositories are available at \url{https://github.com/ohhyeongeun/ecos-fiscal-research} and \url{https://github.com/ohhyeongeun/korea-fiscal-model}.
+
+\medskip\noindent In the revision of 26 December 2026, Claude (Anthropic) was used to check the bibliographic records against Crossref, to compile the Lean file (Lean 4.37.1, exit code 0), and to draft the added source notes, limitations and conclusion.
 
 \bibliographystyle{plainnat}
 \bibliography{references}
