@@ -1,0 +1,201 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\xeCJKsetup{AutoFakeSlant=true}
+\usepackage{graphicx,booktabs,array,tabularx,xcolor,enumitem}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\usepackage[round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!55!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{xurl}
+\linespread{1.2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{2em}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\tablename}{表}
+\renewcommand{\figurename}{图}
+\renewcommand{\refname}{参考文献}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\usepackage{float,multirow}
+\xeCJKsetup{CJKspace=false}
+
+
+\title{2060年代的战略未来：\\财政可持续性、神经技术派系主义、核冲击情景、国家自给能力与南半球韧性}
+\author{吴贤根（Hyeon-Geun Oh）\\ 清州大学地籍学科，韩国清州\\ \small ORCID: \href{https://orcid.org/0009-0007-6327-2520}{0009-0007-6327-2520}}
+\date{工作论文 v0.1.0——2026年12月19日\\[2pt] \small 中文译本；内容如有出入，以英文版为准}
+\begin{document}
+\maketitle
+\begin{abstract}
+面向2060年代的长时段战略规划，须应对跨越传统学科壁垒的复合风险：人口老龄化下的主权财政枯竭、因新兴神经技术而加剧的国内极化、脆弱的威慑稳定、海上能源咽喉，以及被气候放大的粮食冲击。本工作论文在明确的\textit{国际关系、威慑/和平研究、财政经济学与未来学}框架内整合六个分析支柱。第一，在姊妹开源存储库（\texttt{ecos-fiscal-research}与\texttt{korea-fiscal-model}）的基础上，考察韩国2025年《国民年金法》修订，以及至2065年基线与急性压力情景下的$r-g$债务动态。第二，综合关于情感极化、神经权利治理、经典威慑理论以及从宏观经济角度降低放射性散布装置（RDD）风险的同行评审文献。第三，评估经霍尔木兹海峡形成的中东--中国能源相互依赖，并依据已发表的核冬天作物产量模拟，对一个假想的区域核冲击情景（以成都工业枢纽作为传染效应的代理）建模，追索危机后走向军备控制与共和式全球契约的可能重建路径。第四，评估澳大利亚的南半球韧性，以及波利尼西亚/太平洋岛国的生存性气候脆弱性与低带宽EEG/BCI在卫生治理中的潜力。第五，提出可重复且代理变量透明的\textit{国家自给能力指数}（0--100），就粮食、能源、淡水、关键矿产/材料与算力/工业产能比较六个基准地区。最后，综合出四个结构化的2060年代未来情景，并给出先行信号与治理建议。所有放射性与核议题的讨论均严格限于宏观政策风险评估，不含任何可付诸操作的技术说明。
+\end{abstract}
+
+\noindent\textbf{关键词：}国际关系；未来学；财政可持续性；韩国；神经技术治理；威慑稳定；核冬天；国家自给能力；南半球韧性
+
+\noindent\textbf{许可：}论文文字与图采用CC-BY-4.0许可；可重复代码采用MIT许可。
+
+\section{引言}
+
+塑造2060年代地缘政治图景的，不会是孤立的危机，而是\textit{相互耦合的系统性冲击}：财政能力、国内政治凝聚力、技术治理与实体供应链自给能力在其中非线性地相互作用。传统的单一部门预测往往忽略这些跨领域的反馈回路：一次海上能源中断会推高主权风险溢价（$r$），压低实际GDP增长（$g$），收紧已因快速老龄化而吃紧的财政空间，并加剧国内分配冲突。
+
+本工作论文提出连接六个支柱的综合宏观政策框架：
+\begin{enumerate}
+    \item \textbf{韩国财政可持续性（2025--2065年）}：把人口老龄化、2025年国民年金改革与$r-g$主权债务轨迹同开源姊妹模型相联系。
+    \item \textbf{神经技术、派系主义、威慑稳定与RDD风险}：评述有关神经权利、极化、威慑与放射性风险宏观经济影响的同行评审文献。
+    \item \textbf{中东--中国能源咽喉与假想核冲击路径}：评估对霍尔木兹海峡的依赖、已发表的核冬天农业冲击以及危机后的制度和解。
+    \item \textbf{南半球韧性（澳大利亚与波利尼西亚/太平洋岛屿）}：对照大陆型避难地的优势与小岛屿发展中国家（SIDS）的气候脆弱性，以及低带宽EEG/BCI的韧性应用。
+    \item \textbf{国家自给能力比较指数}：以透明、可重复的指标与有据可查的代理变量，对六个地区进行基准比较。
+    \item \textbf{2060年代综合未来矩阵}：把量化压力测试转化为四个政策情景，并附先行信号与治理提案。
+\end{enumerate}
+
+\section{支柱一：韩国财政可持续性与2060年轨迹}
+
+在发达经济体中，韩国是检验财政与人口耦合关系最为鲜明的案例之一。据韩国统计厅（KOSTAT）长期推计，劳动年龄人口在2022年至2032年间预计减少约332万，总抚养比由2022年每100名劳动年龄人口40.6人升至2072年的118.5人，老年抚养比则达104.2 \citep{kostat2023population}。该国于2025年越过老年人口占20\%的门槛（超老龄社会）；在中等生育假设下，总和生育率由0.65（2025年）升至1.02（2036年）与1.08（2049年） \citep{kostat2023population}。
+
+2025年3月20日，国会通过了18年来首次重大《国民年金法》修订，将保险费率由9\%逐步提高到13\%，并把名义收入替代率调整为43\% \citep{nabo2025pension}。国会预算政策处（NABO）估计，该改革使财政由盈余转为赤字的时间推迟七年（至2048年），基金耗尽推迟八年（至2065年）；以2025年不变价格计，2095年累计赤字减少1,763~万亿韩元，若扣除因扩大缴费年限认定制度而增加的支出（88~万亿韩元），则减少1,675~万亿韩元 \citep{nabo2025pension}。2026年6月，NABO因2025年投资收益强劲而修订展望：赤字改为自2050年开始，基金于2069年耗尽 \citep{nabo2026revision}。下列情景仍以2025年估计为锚点。
+
+尽管有此里程碑，长期主权债务仍对\citet{blanchard2019public}所分析的利率--增长率之差（$r-g$）高度敏感。在现行政策轨迹下，企划财政部（MOEF）长期展望预计，若不进行结构性财政调整，国家债务占GDP之比将由2025年的约49.1\%升至2065年的156.3\% \citep{moef2025outlook}。
+
+为确保透明，并在方法上与作者的下列姊妹存储库保持连续：\texttt{ohhyeongeun/\allowbreak{}ecos-fiscal-research}（韩国银行ECOS的$r-g$动态、稳定债务的基础财政收支$pb^*$与AR(1)主权债务扇形图）和\texttt{ohhyeongeun/\allowbreak{}korea-fiscal-model}，本文的可重复模拟（\texttt{simulations/\allowbreak{}verify\_\allowbreak{}model.\allowbreak{}py}）评估标准的债务累积恒等式：
+\begin{equation}
+    d_t = (1 + r_t - g_t)\, d_{t-1} + pb_t,
+\end{equation}
+其中$d_t$为债务占GDP之比，$pb_t$为基础赤字（占GDP的\%）。图~\ref{fig:korea_debt}展示四条确定性路径：（i）按MOEF 2025年展望校准的基线（到2065年达GDP的167.0\%）；（ii）改革后并实行财政规则的稳定路径（123.3\%）；（iii）2032--2038年能源咽喉受阻且$(r-g)$升高的压力情景（211.1\%）；（iv）2035--2040年急性全球核--气候冲击的压力路径（248.8\%）。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{../simulations/figures/fig1_korea_fiscal_2060.png}
+    \caption{韩国主权债务占GDP之比的压力情景（2025--2065年），以MOEF（2025）基线展望与NABO（2025）改革后国民年金基金耗尽年份为锚点。资料来源：作者计算。}
+    \label{fig:korea_debt}
+\end{figure}
+
+\section{支柱二：神经技术派系主义、威慑稳定与宏观政策风险}
+
+长期战略稳定同样取决于国内政治凝聚力与决策者的认知。政治心理学的实证研究记录了\textit{政治宗派主义}（political sectarianism）的兴起，即他者化、厌恶与道德化三者汇合，使选举竞争变为被感知的生存冲突 \citep{finkel2020sectarianism}。在1975年至2017年间考察的九个西方民主国家中，美国对对立党派的敌意上升最为陡峭（感情温度计每年$-0.6^\circ$），侵蚀了制度能力以及跨党派应对债务或气候风险的能力 \citep{finkel2020sectarianism}。
+
+新兴的脑机接口（BCI）与消费级神经技术带来了新的军民两用治理难题。若缺乏护栏，神经解码与闭环情感调节可能放大极化、监控或定向的认知操控。奠基性研究呼吁明确确立涵盖认知自由、精神隐私、精神完整性与心理连续性的\textit{神经权利} \citep{ienca2017neurorights}，并提出保护隐私、身份、能动性与平等的伦理优先事项 \citep{yuste2017neurotech,yuste2021recommendations}。多边治理已由2019年OECD\textit{《神经技术负责任创新建议书》} \citep{oecd2019neurotech}推进到UNESCO于2025年11月通过的里程碑式\textit{《神经技术伦理建议书》} \citep{unesco2025neurotech}，后者是首个同时涵盖医疗与非医疗设备的全球规范性标准。
+
+这些认知与派系动态与经典威慑理论直接相交。结构乐观派主张核升级的生存代价会促使双方谨慎 \citep{waltz1981spread}，谈判框架则强调可信承诺与对共同风险的操控 \citep{schelling1966arms}；组织理论家却警告，不透明的指挥惯例、国内派系压力与紧密耦合可能导致灾难性的威慑失败 \citep{sagan1994perils}。在核以下层级，已发表的关于非国家行为体放射性散布装置（RDD）的风险评估强调，其主要战略危害不在于爆炸造成大规模即时伤亡，而在于严重的经济混乱、去污成本、城市人口流离与公众信任的侵蚀 \citep{ladd2018rdd}。从宏观政策角度看，要降低核升级与RDD两类风险，需要有韧性的危机热线、透明的文官指挥监督、公共卫生沟通准备以及多边的材料安全核查，而绝非进攻性扩散。
+
+\section{支柱三：中东--中国咽喉与假想核冲击路径}
+
+东亚与全球的经济稳定仍系于海上能源咽喉。据国际能源署（IEA）与美国能源信息署（EIA），2024--2025年每日约有2,000万桶（20~mb/d）石油经过霍尔木兹海峡，约占全球石油液体消费的20\%与世界海运石油贸易的25\%，其中约80\%运往亚洲 \citep{iea2025hormuz}。经沙特阿拉伯与阿联酋的陆上替代管道仅能提供3.5--5.5~mb/d的分流能力 \citep{iea2025hormuz}。2024年中国进口原油11.1~mb/d（92\%经海运），以俄罗斯（20\%）与沙特阿拉伯（14\%）居首，另有大量来自伊朗与伊拉克 \citep{eia2025china}。
+
+为在不涉及战术目标选择或武器物理建模的前提下，对尾部风险的传染进行压力测试，本文考察一个\textit{假想的区域核冲击情景}（称为\textit{成都情景}，作为内陆工业与物流枢纽的示例代理）。分析焦点严格限于宏观系统层面：某一主要制造业经济体内部的急性城市工业中断，如何与能源咽喉同时关闭及全球平流层气溶胶强迫相互作用。
+
+同行评审的气候--农业模型确立了间接全球粮食冲击的量级。\citet{xia2022global}在现代核冬天大气环流模拟 \citep{robock2007nuclear}的基础上，对农作物、海洋渔业与畜牧业模拟了六种平流层烟尘注入情景。即使是最小规模的区域冲突（5~Tg烟尘），也会使第1--5年全球平均作物热量产量减少7\%；注入47~Tg时，作物热量最多减少50\%；而150~Tg的全球冲突会使第3--4年的作物热量减少约90\%，在区域冲突中威胁逾20亿人的生命，在大国冲突中则逾50亿人 \citep{xia2022global}。
+
+历史上，极端冲击曾催生断裂式的制度契约。冲击之后走向“全球和解”或“大共和化”的恢复路径，似需三项制度支柱：（i）可核查的全球核军控与弹头削减条约，并由中立方视察；（ii）粮食、能源与医疗物资的超国家主权储备共享，以防止以邻为壑的出口禁令；（iii）具有宪制地位的跨国神经权利与算法透明宪章，以抑制派系主义复发。
+
+\section{支柱四：南半球韧性——澳大利亚与波利尼西亚}
+
+全球灾难性风险的比较研究指出，在日照骤减事件中存在显著的地理不对称。\citet{boyd2021optimizing}以综合宏观指数，将澳大利亚（0.71）、新西兰（0.64）与冰岛（0.58）列为抵御生物灾难的主要岛屿/大陆避难地，并将该分析延伸至核冬天下的生存 \citep{boyd2023island}。
+
+澳大利亚的结构性韧性源于粮食与能源两方面巨大的可出口盈余：据ABARES估计，澳大利亚通常出口约70\%的农业产出，而家庭食品饮料支出中仅11\%用于进口品 \citep{abares2020food}。能源方面，澳大利亚气候变化、能源、环境与水务部（DCCEEW）报告，2023--24年度产量为19,230~PJ，消费为5,977~PJ，能源净出口相当于产量的67\%，2024年可再生电力占并网发电的38\% \citep{dcceew2025australia}。主要脆弱点仍是国内液体燃料炼制的依赖、ENSO带来的干旱波动以及有限的国内半导体制造。
+
+相比之下，波利尼西亚及更广泛的太平洋岛国（以斐济与萨摩亚为代理建模）尽管拥有强大的社会凝聚力与辽阔的专属经济区（EEZ），仍面临急迫的生存脆弱性。据IPCC第六次评估报告第二工作组第15章 \citep{ipcc2022smallislands}，热带气旋温斯顿（2016年）造成的损失超过斐济GDP的20\%；在高排放轨迹下，太平洋环礁岛自2060年代至2070年代起将面临每年由海浪造成、淹没全部陆地表面的洪水；到2100年，多数太平洋岛国的最大潜在渔获量可能下降$\ge 50\%$。斐济等高岛国家人均可再生淡水充裕，而低洼环礁在海平面上升超过0.40~m时，会面临淡水透镜体的严重盐化 \citep{ipcc2022smallislands}。
+
+对偏远岛屿与澳大利亚乡村社区而言，低带宽、非侵入式EEG与辅助性BCI技术是务实但须审慎设限的韧性补充。部署于边缘端的EEG分诊、远程神经监测与辅助沟通接口，并非臆想中的增强技术；它们能以不高的功耗在有韧性的卫星链路上运行，在符合UNESCO要求的隐私保障下，把专科医疗与灾害应对协调延伸至分散的群岛 \citep{unesco2025neurotech}。
+
+\section{支柱五：国家自给能力比较指数}
+
+为系统评估结构性缓冲，本文对六个基准地区构建确定性、可重复的\textit{国家自给能力指数}（SSI，0--100）：\textbf{韩国（KOR）}、\textbf{中国（CHN）}、\textbf{美国（USA）}、\textbf{澳大利亚（AUS）}、\textbf{中东（海合会/沙特代理，GCC）}与\textbf{高岛代理（POL：斐济/萨摩亚）}。须注意，\texttt{POL}采用高岛的可再生淡水数据，不能推广到低洼环礁国家（如图瓦卢、基里巴斯、马绍尔群岛），后者的淡水可得性得分会低得多。五个维度均标准化到$[0,100]$：
+\begin{itemize}
+    \item \textbf{粮食}：热量/谷物自给率代理，盈余达150\%时封顶 \citep{abares2020food,csis2025chinafood}。
+    \item \textbf{能源}：世界银行/IEA/EIA/DCCEEW的能源净进口（占能源使用的\%），作分段线性映射：净出口方（$\le -100\%$）得100分，平衡者得65分，完全依赖进口者得5分 \citep{dcceew2025australia,eia2025china}。
+    \item \textbf{淡水}：以$\log_{10}$标准化的境内可再生淡水资源（m$^3$/人/年，WDI/AQUASTAT），减去明确设定的分配/干旱/环礁盐化压力罚分（0--20分） \citep{ipcc2022smallislands}。
+    \item \textbf{关键矿产与材料}：反映国内开采、中游精炼与晶圆材料份额的综合代理 \citep{belfer2025minerals}。
+    \item \textbf{算力与工业产能}：反映芯片设计、EDA/IP、设备与晶圆制造能力的综合代理。
+\end{itemize}
+
+\noindent\textit{关于代理变量的方法说明：}若六个地区缺乏统一的单一统计序列（尤其是半导体材料、算力以及太平洋岛屿的燃料/粮食总体平衡），则采用透明的综合代理，并在\texttt{simulations/\allowbreak{}verify\_\allowbreak{}model.\allowbreak{}py}中明确记录。
+
+\begin{table}[htbp]
+    \centering
+    \caption{标准化国家自给能力指数（0--100，基线等权重各20\%）及敏感性权重方案。$^{\dagger}$高岛代理（斐济/萨摩亚）；低洼环礁国家的淡水得分会低得多。资料来源：作者据正文所列来源计算。}
+    \label{tab:ssi}
+    \resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+        \toprule
+        地区 & 粮食 & 能源 & 淡水 & 矿产 & 算力 & 等权重 & 生存优先 & 科技工业 \\
+        \midrule
+        澳大利亚（AUS）       & 100.0 & 100.0 & 88.7 & 78.0 & 34.0 & \textbf{80.1} & 90.6 & 69.2 \\
+        美国（USA）   & 100.0 &  68.2 & 78.6 & 62.0 & 88.0 & \textbf{79.4} & 82.9 & 77.5 \\
+        中国（CHN）           &  44.0 &  53.1 & 51.3 & 94.0 & 76.0 & \textbf{63.7} & 54.3 & 72.3 \\
+        韩国（KOR）     &  30.0 &  14.2 & 46.8 & 48.0 & 74.0 & \textbf{42.6} & 34.9 & 50.1 \\
+        海合会/沙特（GCC）     &  13.3 & 100.0 &  0.0 & 32.0 & 38.0 & \textbf{36.7} & 34.9 & 39.2 \\
+        高岛代理（POL） &  25.3 &  24.2 & 83.5$^{\dagger}$ & 14.0 & 18.0 & \textbf{33.0} & 38.2 & 25.0 \\
+        \bottomrule
+    \end{tabular}}
+\end{table}
+
+表~\ref{tab:ssi}与图~\ref{fig:ssi}显示出鲜明的结构性不对称。在等权重下，澳大利亚（80.1）与美国（79.4）遥遥领先。改用\textit{生存优先}权重（粮食35\%、能源25\%、淡水25\%）时，澳大利亚升至90.6，而韩国（34.9）与海合会（34.9）下降。在\textit{科技工业}权重（矿产30\%、算力35\%）下，美国（77.5）与中国（72.3）超过澳大利亚（69.2），韩国则升至50.1。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../simulations/figures/fig2_self_sufficiency_matrix.png}
+    \caption{国家自给能力比较指数热图与综合排名，附等权重、生存优先与科技工业三种权重方案的敏感性区间条。资料来源：作者计算。}
+    \label{fig:ssi}
+\end{figure}
+
+图~\ref{fig:shock}将\citet{xia2022global}的平流层烟尘作物损失锚点与示例性的、未经拟合的压力测试乘数相结合（\texttt{simulations/\allowbreak{}verify\_\allowbreak{}model.\allowbreak{}py}中的\texttt{chokepoint\_\allowbreak{}factor}与\texttt{hemisphere\_\allowbreak{}adj}；二者是情景参数，而非经验拟合的弹性）。在极端的150~Tg全球冲击压力测试中，澳大利亚保持最高的示例性冲击后韧性得分（56.9），其后依次为美国（46.6）、中国（33.6）、波利尼西亚/太平洋（28.6）、韩国（21.6）与海合会（16.9）。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../simulations/figures/fig3_nuclear_shock_yield_curve.png}
+    \caption{以\citet{xia2022global}为锚点的平流层烟尘所致作物热量下降（左），以及五种压力情景下示例性的冲击后地区韧性轨迹（右）。资料来源：作者计算；作物损失锚点取自Xia等（2022）。}
+    \label{fig:shock}
+\end{figure}
+
+\section{支柱六：2060年代综合未来矩阵与治理建议}
+
+综合财政、技术、咽喉与自给能力分析，可得2060年代的四个结构化情景（图~\ref{fig:matrix}）：
+
+\begin{enumerate}
+    \item \textbf{情景一：有管理的多极韧性。}各国在\citet{unesco2025neurotech}的基础上批准具有约束力的神经权利议定书，维持有力的文官核指挥监督，使关键矿产精炼与粮食储备多元化，并以法定财政规则稳住老龄化经济体。
+    \item \textbf{情景二：派系分裂与升级。}情感极化 \citep{finkel2020sectarianism}与不受监管的神经技术及受出口管制的矿产供应链 \citep{belfer2025minerals}相互作用。组织性误判侵蚀威慑稳定 \citep{sagan1994perils}，推高主权风险溢价，并使年金改革停滞。
+    \item \textbf{情景三：急性核--气候冲击与恢复。}区域战争或工业枢纽冲击引发海上能源通道部分关闭与多年的平流层效应作物减产 \citep{xia2022global}。依赖进口的东亚与海湾经济体遭受急性的热量与财政困境，澳大利亚与新西兰则成为人道分诊与农业重启的枢纽 \citep{boyd2023island}。
+    \item \textbf{情景四：危机后的全球邦联。}在严重的险情或急性冲击之后，主要大国认识到共同的生存脆弱性，谈判达成可执行的军备削减、联合的战略粮食/能源储备、太平洋岛屿气候适应联合融资，以及透明的全球AI/BCI治理。
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{../simulations/figures/fig4_2060_scenarios_matrix.png}
+    \caption{2060年代综合未来矩阵，以结构性自给能力与危机前/后制度秩序为两轴。资料来源：作者的情景矩阵。}
+    \label{fig:matrix}
+\end{figure}
+
+\subsection{可操作的政策信号与治理优先事项}
+对\textbf{韩国}而言，关键优先事项包括：为2025年年金改革配以自动的人口稳定机制，扩大战略粮食/LNG储备与同盟粮食走廊，并加快国内可再生基荷建设，以降低84.6\%以上的能源进口比率。对\textbf{全球治理}而言，主要的先行预警信号包括：（a）霍尔木兹替代管道的中断或扩建；（b）对谷物或关键精炼中间品的单边出口禁令；（c）在UNESCO伦理护栏之外军事部署闭环神经接口系统；（d）长期主权债券收益率与潜在实际GDP增长率的背离。
+
+\section{局限}
+自给能力指数把实测序列与作者在缺乏共同序列时构建的综合代理相结合，尤其是矿产、算力与太平洋岛屿。澳大利亚与美国之间0.7分的差距小于这种不确定性所能支持的精度，因此二者的次序不应视为研究发现。
+
+冲击测试中的咽喉与半球乘数为示例值，并未以数据拟合。
+
+四种未来是不附概率的情景，债务路径是压力测试而非预测。
+
+文献按叙述性方式选取，而非经系统检索，因此可能遗漏相关研究。
+
+\section{结论}
+六个支柱指向一个共同规律：一国的暴露程度，与其说取决于任何单一冲击，不如说取决于财政空间、进口与国内政治在多大程度上同时承压。在该指数中，韩国在等权重下得42.6分，在加重生存物资权重时得34.9分，其中能源（14.2）与粮食（30.0）是最弱的维度。在极端烟尘情景下，其示例性韧性得分降至21.6，而澳大利亚为56.9。这些数值是对假设的排序，并不预测事件。以共同的统计序列取代代理变量，是该指数能为政策提供参考之前的第一步。
+
+\section*{关于形式化验证的方法说明}
+本存储库中任何配套的Lean~4形式化，都只证明离散模型结构上的\emph{内部逻辑不变量}（界限、单调性与参数排序），并不提供外部经验有效性或预测准确性的证据。
+
+\section*{人工智能辅助声明}
+本工作论文的准备过程中使用了人工智能辅助（Gemini，Google），用于文献发现、LaTeX与Markdown排版、Python模拟的结构安排以及双语编辑。每一条文献引用、DOI/ISBN/URL、经验统计、模型参数与政策解释，均对照一手或权威公开来源核实，并由作者吴贤根独自承担学术责任。
+
+\section*{代码与数据可得性}
+全部可重复脚本、CSV数据集、JSON汇总输出、\texttt{pytest}验证套件与绘图代码，均公开于\url{https://github.com/ohhyeongeun/futures-2060-ir-resilience-paper}。韩国财政建模的姊妹存储库见\url{https://github.com/ohhyeongeun/ecos-fiscal-research}与\url{https://github.com/ohhyeongeun/korea-fiscal-model}。
+
+\medskip\noindent 在2026年12月26日的修订中，使用Claude（Anthropic）对照Crossref核查文献记录，编译Lean文件（Lean 4.37.1，退出码0），起草新增的资料来源说明、局限与结论，更正并更新年金基金推计，并准备本中文译本。
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

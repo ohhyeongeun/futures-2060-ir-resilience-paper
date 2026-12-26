@@ -115,3 +115,7 @@ Core National Self-Sufficiency Index (SSI) normalization, composite weighting, a
 - File: [`Formalization/Resilience2060Invariants.lean`](Formalization/Resilience2060Invariants.lean)
 - Key theorems: food/energy normalization bounds and monotonicity (`normalizeFood_bounds`, `normalizeFood_mono`, `normalizeEnergy_bounds`, `normalizeEnergy_antitone`), normalization of all three sensitivity weight regimes (`sensitivity_weight_regimes_normalized`), composite SSI bounds and component monotonicity (`compositeSSI_le_bound`, `compositeSSI_mono`), and multi-year fiscal debt shock-order induction (`debtStep_mono`, `debtPath_shock_order`).
 - Verify locally: `lean Formalization/Resilience2060Invariants.lean`
+
+---
+
+**중국어판 / 中文译本:** [PDF](paper/paper.zh.pdf) · [LaTeX](paper/paper.zh.tex) — 내용이 다르면 영어판을 따릅니다. 内容如有出入，以英文版为准。
